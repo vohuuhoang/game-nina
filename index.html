@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò Chơi Oẳn Tù Tì Cho Bé Nina</title>
+    <style>
+        body {
+            background-color: #f7f1e3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 15px;
+            user-select: none;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        h1 {
+            color: #ff5252;
+            font-size: 36px;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px #fff;
+        }
+        .huong-dan {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .san-choi {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .khung-nhan-vat {
+            border: 6px dashed;
+            border-radius: 25px;
+            padding: 20px;
+            width: 320px;
+            height: 220px;
+            background-color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .phe-be { border-color: #ff793f; background-color: #fffaf0; }
+        .phe-be h2 { color: #ff793f; font-size: 24px; margin: 0 0 15px 0; }
+        
+        .phe-may { border-color: #341f97; background-color: #f7f7ff; }
+        .phe-may h2 { color: #341f97; font-size: 24px; margin: 0 0 15px 0; }
+
+        .vung-lua-chon {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .the-bai {
+            width: 80px;
+            height: 110px;
+            border: 4px solid #dcdde1;
+            border-radius: 15px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 1;
+        }
+        .the-bai .hinh-anh { 
+            font-size: 40px; 
+            transition: transform 0.4s ease;
+        }
+        .the-bai .ten-goi { font-size: 13px; font-weight: bold; color: #57606f; margin-top: 5px; }
+
+        .the-keo { border-color: #ffb8b8; background-color: #fff5f5; }
+        .the-bua { border-color: #ffda79; background-color: #fefaf0; }
+        .the-bao { border-color: #81ecec; background-color: #f0fdfd; }
+
+        .bi-an {
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+        }
+
+        /* Khi được chọn thì phóng to */
+        .duoc-chon {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 90% !important;
+            height: 70% !important;
+            margin: auto !important;
+            border-color: #2ed573 !important;
+            background-color: #e8f5e9 !important;
+            box-shadow: none !important;
+            z-index: 10 !important;
+            cursor: default;
+        }
+        
+        .duoc-chon .hinh-anh {
+            transform: scale(3.5);
+        }
+        
+        .duoc-chon .ten-goi {
+            display: none;
+        }
+
+        .phe-may .duoc-chon {
+            border-color: #ff4757 !important;
+            background-color: #ffebee !important;
+        }
+
+        /* BIẾN ĐỔI THÀNH HÌNH CẢM XÚC KHI BIẾT KẾT QUẢ */
+        .trang-thai-thang {
+            border-color: #2ed573 !important;
+            background-color: #d4efdf !important;
+        }
+        .trang-thai-thua {
+            border-color: #ff4757 !important;
+            background-color: #f9d4d4 !important;
+        }
+        .trang-thai-hoa {
+            border-color: #f1c40f !important;
+            background-color: #fdebd0 !important;
+        }
+
+        #o-thong-bao {
+            font-size: 28px;
+            font-weight: bold;
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 15px 20px;
+            background-color: #f1f2f6;
+            border: 4px dashed #ced6e0;
+            border-radius: 20px;
+            color: #2f3542;
+            transition: all 0.3s ease;
+        }
+
+        .nut-bam {
+            font-size: 22px;
+            font-weight: bold;
+            padding: 15px 45px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+        .nut-xem-kq { background-color: #ffa502; color: white; }
+        .nut-xem-kq:hover { background-color: #ff7f50; }
+        .nut-choi-lai { background-color: #2ed573; color: white; }
+        .nut-choi-lai:hover { background-color: #26af5f; }
+    </style>
+</head>
+<body>
+
+    <h1>👧 TRÒ CHƠI OẰN TÙ TÌ CỦA NINA 👶</h1>
+    <div class="huong-dan">Bé hãy chạm vào 1 hình bé thích nhất nhé!</div>
+
+    <div class="san-choi">
+        <!-- BÊN BÉ NINA -->
+        <div class="khung-nhan-vat phe-be">
+            <h2 id="tieu-de-be">👧 BÉ NINA CHỌN:</h2>
+            <div class="vung-lua-chon">
+                <div id="be-keo" class="the-bai the-keo" onclick="beChon('keo')">
+                    <span class="hinh-anh">✌️</span>
+                    <span class="ten-goi">Cái Kéo</span>
+                </div>
+                <div id="be-bua" class="the-bai the-bua" onclick="beChon('bua')">
+                    <span class="hinh-anh">✊</span>
+                    <span class="ten-goi">Cái Búa</span>
+                </div>
+                <div id="be-bao" class="the-bai the-bao" onclick="beChon('bao')">
+                    <span class="hinh-anh">🖐️</span>
+                    <span class="ten-goi">Cái Bao</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BÊN MÁY TÍNH -->
+        <div class="khung-nhan-vat phe-may">
+            <h2 id="tieu-de-may">🤖 MÁY TÍNH CHỌN:</h2>
+            <div class="vung-lua-chon">
+                <div id="may-keo" class="the-bai the-keo" style="cursor: default;">
+                    <span class="hinh-anh">✌️</span>
+                    <span class="ten-goi">Cái Kéo</span>
+                </div>
+                <div id="may-bua" class="the-bai the-bua" style="cursor: default;">
+                    <span class="hinh-anh">✊</span>
+                    <span class="ten-goi">Cái Búa</span>
+                </div>
+                <div id="may-bao" class="the-bai the-bao" style="cursor: default;">
+                    <span class="hinh-anh">🖐️</span>
+                    <span class="ten-goi">Cái Bao</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="o-thong-bao">🤔 Bé Nina đoán xem ai thắng nào? 🤔</div>
+    
+    <button id="nut-hanh-dong" class="nut-bam nut-xem-kq" onclick="xuLyNutBam()">👉 BẤM XEM KẾT QUẢ 👈</button>
+
+    <script>
+        var cacLoai = ["keo", "bua", "bao"];
+        var luaChonCuaBe = "";
+        var luaChonCuaMay = "";
+        var daXemKetQua = false;
+
+        function phatAmThanh(type) {
+            try {
+                var ctx = new (window.AudioContext || window.webkitAudioContext)();
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'click') {
+                    osc.frequency.setValueAtTime(400, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.05);
+                } else if (type === 'thang') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.4);
+                } else if (type === 'thua_hoa') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.2);
+                }
+            } catch (e) { console.log("Âm thanh bị chặn."); }
+        }
+
+        function beChon(vuKhi) {
+            if (daXemKetQua) return;
+            luaChonCuaBe = vuKhi;
+            phatAmThanh('click');
+
+            cacLoai.forEach(function(item) {
+                var the = document.getElementById("be-" + item);
+                the.classList.remove("duoc-chon", "bi-an");
+                if (item === vuKhi) the.classList.add("duoc-chon");
+                else the.classList.add("bi-an");
+            });
+
+            var indexNgauNhien = Math.floor(Math.random() * 3);
+            luaChonCuaMay = cacLoai[indexNgauNhien];
+
+            cacLoai.forEach(function(item) {
+                var the = document.getElementById("may-" + item);
+                the.classList.remove("duoc-chon", "bi-an");
+                if (item === luaChonCuaMay) the.classList.add("duoc-chon");
+                else the.classList.add("bi-an");
+            });
+
+            var thongBao = document.getElementById("o-thong-bao");
+            thongBao.innerText = "🤔 Bé bấm nút màu vàng ở dưới để xem ai thắng nhé!";
+            thongBao.style.color = "#2f3542";
+            thongBao.style.backgroundColor = "#f1f2f6";
+            thongBao.style.borderColor = "#ced6e0";
+        }
+
+        function xuLyNutBam() {
+            var nut = document.getElementById("nut-hanh-dong");
+            var thongBao = document.getElementById("o-thong-bao");
+            
+            var theBeDuocChon = document.querySelector(".phe-be .duoc-chon");
+            var theMayDuocChon = document.querySelector(".phe-may .duoc-chon");
+            
+            var hinhBe = theBeDuocChon.querySelector(".hinh-anh");
+            var hinhMay = theMayDuocChon.querySelector(".hinh-anh");
+
+            if (!daXemKetQua) {
+                if (luaChonCuaBe === "") {
+                    alert("Bé Nina ơi, hãy chọn một hình ở bên trái trước nhé!");
+                    return;
+                }
+
+                if (luaChonCuaBe === luaChonCuaMay) {
+                    // KẾT QUẢ HÒA
+                    thongBao.innerHTML = "🤝 HÒA NHAU RỒI! <br><span style='font-size:18px;'>Hai bên giống nhau rồi kìa!</span>";
+                    thongBao.style.color = "#d35400";
+                    thongBao.style.backgroundColor = "#ffeaa7";
+                    thongBao.style.borderColor = "#f1c40f";
+                    phatAmThanh('thua_hoa');
+
+                    // Thay đổi biểu cảm
+                    hinhBe.innerText = "😊";
+                    hinhMay.innerText = "🤖";
+                    theBeDuocChon.classList.add("trang-thai-hoa");
+                    theMayDuocChon.classList.add("trang-thai-hoa");
+
+                } else if (
+                    (luaChonCuaBe === "bua" && luaChonCuaMay === "keo") ||
+                    (luaChonCuaBe === "keo" && luaChonCuaMay === "bao") ||
+                    (luaChonCuaBe === "bao" && luaChonCuaMay === "bua")
+                ) {
+                    // NINA THẮNG
+                    thongBao.innerHTML = "🎉 NINA CHIẾN THẮNG! 🏆<br><span style='font-size:18px;'>Bé giỏi quá, hoan hô Nina!</span>";
+                    thongBao.style.color = "#27ae60";
+                    thongBao.style.backgroundColor = "#e8f5e9";
+                    thongBao.style.borderColor = "#2ecc71";
+                    phatAmThanh('thang');
+
+                    // Thay đổi biểu cảm: Bé cười to, máy mếu
+                    hinhBe.innerText = "👧🌟"; // Bé mắt sáng cười tươi
+                    hinhMay.innerText = "😭";  // Máy khóc mếu
+                    theBeDuocChon.classList.add("trang-thai-thang");
+                    theMayDuocChon.classList.add("trang-thai-thua");
+                    
+                    document.getElementById("tieu-de-be").innerText = "🎉 BÉ CHIẾN THẮNG!";
+                } else {
+                    // MÁY THẮNG
+                    thongBao.innerHTML = "🤖 MÁY TÍNH THẮNG RỒI! <br><span style='font-size:18px;'>Không sao cả, bé bấm nút xanh chơi lại nhé!</span>";
+                    thongBao.style.color = "#c0392b";
+                    thongBao.style.backgroundColor = "#ffebee";
+                    thongBao.style.borderColor = "#e74c3c";
+                    phatAmThanh('thua_hoa');
+
+                    // Thay đổi biểu cảm: Bé buồn, máy cười to
+                    hinhBe.innerText = "😢";   // Bé buồn mếu
+                    hinhMay.innerText = "🤖🏆"; // Máy cười đội cúp
+                    theBeGuocChon = theBeDuocChon.classList.add("trang-thai-thua");
+                    theMayDuocChon.classList.add("trang-thai-thang");
+                    
+                    document.getElementById("tieu-de-may").innerText = "🏆 MÁY CHIẾN THẮNG!";
+                }
+
+                nut.innerText = "🔄 CHƠI LẠI VÁN MỚI";
+                nut.className = "nut-bam nut-choi-lai";
+                daXemKetQua = true;
+            } else {
+                // RESET CHƠI LẠI VÁN MỚI
+                luaChonCuaBe = "";
+                luaChonCuaMay = "";
+                
+                document.getElementById("tieu-de-be").innerText = "👧 BÉ NINA CHỌN:";
+                document.getElementById("tieu-de-may").innerText = "🤖 MÁY TÍNH CHỌN:";
+
+                cacLoai.forEach(function(item) {
+                    var tb = document.getElementById("be-" + item);
+                    tb.classList.remove("duoc-chon", "bi-an", "trang-thai-thang", "trang-thai-thua", "trang-thai-hoa");
+                    var tm = document.getElementById("may-" + item);
+                    tm.classList.remove("duoc-chon", "bi-an", "trang-thai-thang", "trang-thai-thua", "trang-thai-hoa");
+                });
+
+                // Trả lại hình gốc ban đầu
+                document.getElementById("be-keo").querySelector(".hinh-anh").innerText = "✌️";
+                document.getElementById("be-bua").querySelector(".hinh-anh").innerText = "✊";
+                document.getElementById("be-bao").querySelector(".hinh-anh").innerText = "🖐️";
+                document.getElementById("may-keo").querySelector(".hinh-anh").innerText = "✌️";
+                document.getElementById("may-bua").querySelector(".hinh-anh").innerText = "✊";
+                document.getElementById("may-bao").querySelector(".hinh-anh").innerText = "🖐️";
+
+                thongBao.innerText = "🤔 Bé Nina đoán xem ai thắng nào? 🤔";
+                thongBao.style.color = "#2f3542";
+                thongBao.style.backgroundColor = "#f1f2f6";
+                thongBao.style.borderColor = "#ced6e0";
+
+                nut.innerText = "👉 BẤM XEM KẾT QUẢ 👈";
+                nut.className = "nut-bam nut-xem-kq";
+                daXemKetQua = false;
+            }
+        }
+    </script>
+</body>
+</html>
